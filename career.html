@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Career · Eric Lackore Jr</title>
+  <meta name="version" content="1.1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,wght@0,300;0,700;1,200;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0a0a0a;
+      --ink2: #3a3a3a;
+      --ink3: #8a8a8a;
+      --paper: #f8f5ef;
+      --paper2: #f0ece3;
+      --paper3: #e8e3d8;
+      --accent: #c8502a;
+      --accent2: #1a3a5c;
+      --accent3: #2d6a4f;
+      --line: rgba(10, 10, 10, 0.12);
+      --mono: 'DM Mono', monospace;
+      --serif: 'Fraunces', Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: var(--mono); font-size: 13px; line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .page { width: min(100%, 920px); margin: 0 auto; padding: 0 1rem; }
+    nav { border-bottom: 0.5px solid var(--line); padding: 1rem 0 0.75rem; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .brand { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .nav-links a { color: var(--ink3); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s ease; }
+    .nav-links a:hover { color: var(--ink); }
+    .s-header { display: flex; justify-content: space-between; align-items: baseline; padding: 1.5rem 0 0.75rem; }
+    .s-title { display: flex; align-items: center; gap: 0.5rem; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink3); }
+    .s-title::before { content: ''; width: 20px; height: 0.5px; background: var(--ink3); display: block; }
+    .s-count { font-family: var(--mono); font-size: 11px; color: var(--ink2); }
+    .timeline-entry { display: grid; grid-template-columns: 80px 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 0.5px solid var(--line); }
+    .timeline-entry:last-child { border-bottom: none; }
+    .timeline-year { font-size: 10px; color: var(--ink3); font-family: var(--mono); line-height: 1.5; }
+    .timeline-body { display: grid; gap: 0.35rem; }
+    .timeline-role { margin: 0; font-size: 13px; font-weight: 500; color: var(--ink); }
+    .timeline-org { margin: 0; font-size: 11px; color: var(--accent2); font-family: var(--mono); }
+    .timeline-desc { margin: 0; font-size: 11px; color: var(--ink3); line-height: 1.5; font-family: var(--mono); }
+    .tl-more { display: flex; align-items: center; gap: 8px; padding: 0.85rem 0; font-size: 11px; color: var(--ink3); font-family: var(--mono); cursor: pointer; border-bottom: 0.5px solid var(--line); transition: color 0.2s ease; }
+    .tl-more:hover { color: var(--ink); }
+    .tl-more::before { content: ''; width: 16px; height: 0.5px; background: currentColor; display: block; }
+    .timeline-hidden { display: none; }
+    .timeline-hidden.visible { display: block; }
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 0.5px solid var(--line); padding: 1.5rem 0 2rem; flex-wrap: wrap; }
+    .footer-left { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .contact-btn { font-size: 11px; font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; padding: 7px 16px; border: 0.5px solid var(--ink2); border-radius: 2px; background: transparent; color: var(--ink2); cursor: pointer; transition: all 0.2s ease; }
+    .contact-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .footer-link { font-size: 11px; color: var(--ink3); font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+    .contact-meta { font-size: 10px; color: var(--ink3); font-family: var(--mono); }
+    #contact-modal { display: none; min-height: 320px; background: rgba(10,10,10,0.55); border-radius: 4px; align-items: center; justify-content: center; margin-bottom: 2rem; }
+    #contact-modal.open { display: flex; }
+    .modal-inner { width: min(100%, 420px); background: var(--paper); border: 0.5px solid var(--line); border-radius: 4px; padding: 1.5rem; }
+    .modal-title { margin: 0 0 1rem; font-family: var(--serif); font-size: 1.4rem; font-weight: 300; line-height: 1.2; }
+    .modal-field { display: grid; gap: 0.35rem; margin-bottom: 1rem; }
+    label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); font-family: var(--mono); }
+    input, select, textarea { width: 100%; border: 0.5px solid var(--line); border-radius: 3px; background: var(--paper2); color: var(--ink); padding: 0.75rem 0.85rem; font-family: var(--mono); font-size: 12px; resize: vertical; }
+    textarea { min-height: 70px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem; }
+    .modal-actions button, .modal-actions .send-btn { border: 0.5px solid var(--line); border-radius: 2px; padding: 8px 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; background: transparent; color: var(--ink); }
+    .send-btn { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .modal-sent { display: none; color: var(--accent3); font-size: 12px; margin-top: 0.75rem; font-family: var(--mono); }
+    @media (max-width: 720px) { .timeline-entry { grid-template-columns: 1fr; gap: 0.75rem; } .footer-left { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav>
+      <div class="nav-inner">
+        <div class="brand">Eric Lackore Jr</div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="work.html">Work</a>
+          <a href="career.html">Career</a>
+          <a href="skills.html">Skills</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="s-header">
+      <div class="s-title">Career Timeline</div>
+      <div class="s-count">2016–Present</div>
+    </div>
+
+    <div class="timeline-entry">
+      <div class="timeline-year">2020–Present</div>
+      <div class="timeline-body">
+        <p class="timeline-role">VP Engineering & Product / Co-Founder CPTO</p>
+        <p class="timeline-org">KMK Optometry® · VisionPlan Pro™ · Vision Specialists®</p>
+        <p class="timeline-desc">Led modernization cutting costs 30%. Architected VisionPlan Pro — 31% revenue lift per patient. Built real-time financial analytics platform replacing all spreadsheet reporting. Built offshore ops team: 56% contact rate improvement at 63% lower cost.</p>
+      </div>
+    </div>
+
+    <div class="timeline-entry">
+      <div class="timeline-year">2023</div>
+      <div class="timeline-body">
+        <p class="timeline-role">Software Engineering Mentor</p>
+        <p class="timeline-org">Springboard</p>
+        <p class="timeline-desc">Student-facing coaching — technical readiness, debugging skills, career prep. Built cohort culture and coached success behaviors.</p>
+      </div>
+    </div>
+
+    <div class="timeline-entry">
+      <div class="timeline-year">2019–2020</div>
+      <div class="timeline-body">
+        <p class="timeline-role">Senior Software Developer, Team Lead</p>
+        <p class="timeline-org">OpsCompass</p>
+        <p class="timeline-desc">Led development teams building scalable, highly available, modular software. POCs, client systems design, cross-team coordination.</p>
+      </div>
+    </div>
+
+    <div class="timeline-entry">
+      <div class="timeline-year">2017–2021</div>
+      <div class="timeline-body">
+        <p class="timeline-role">BASc Cybersecurity & Information Assurance</p>
+        <p class="timeline-org">Western Governors University</p>
+        <p class="timeline-desc">Bachelor of Applied Science — Cybersecurity and Information Assurance.</p>
+      </div>
+    </div>
+
+    <div id="history-older" class="timeline-hidden">
+      <div class="timeline-entry">
+        <div class="timeline-year">2013–2016</div>
+        <div class="timeline-body">
+          <p class="timeline-role">Provisioning Engr → Systems Analyst → Capacity Analyst</p>
+          <p class="timeline-org">West Corporation</p>
+          <p class="timeline-desc">Platform transitions, data modeling, statistical analysis, P&L analysis, capacity planning. Progressed through three roles in three years.</p>
+        </div>
+      </div>
+      <div class="timeline-entry">
+        <div class="timeline-year">2005–2009</div>
+        <div class="timeline-body">
+          <p class="timeline-role">IT Consultant & Owner</p>
+          <p class="timeline-org">Acts of the Word · Danville, KY</p>
+          <p class="timeline-desc">Independent IT consulting practice. Infrastructure, systems, and client advisory.</p>
+        </div>
+      </div>
+      <div class="timeline-entry">
+        <div class="timeline-year">2000–2003</div>
+        <div class="timeline-body">
+          <p class="timeline-role">Senior Web Developer</p>
+          <p class="timeline-org">Corporate Mirror · Miami, FL</p>
+          <p class="timeline-desc">Early commercial web development. Client platform builds, front and back end.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-more" onclick="toggleHistory(this)">Show earlier history (pre-2016)</div>
+
+    <footer>
+      <div class="footer-left">
+        <button type="button" class="contact-btn" onclick="openContact()">Get in touch</button>
+        <a class="footer-link" href="https://www.linkedin.com/in/eric-lackore-jr/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+      <div class="contact-meta">Omaha, NE · 2026 · v1.1</div>
+    </footer>
+  </div>
+
+  <div id="contact-modal">
+    <div class="modal-inner">
+      <h2 class="modal-title">Contact</h2>
+      <form id="contact-form" action="#" method="post">
+        <div class="modal-field">
+          <label for="c-name">Name</label>
+          <input id="c-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="modal-field">
+          <label for="c-email">Email</label>
+          <input id="c-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="modal-field">
+          <label for="c-topic">What's this about?</label>
+          <select id="c-topic" name="topic">
+            <option>Fractional CTO engagement</option>
+            <option>Platform architecture consult</option>
+            <option>Speaking / podcast</option>
+            <option>General inquiry</option>
+          </select>
+        </div>
+        <div class="modal-field">
+          <label for="c-message">Message</label>
+          <textarea id="c-message" name="message"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" onclick="closeContact()">Cancel</button>
+          <button type="submit" class="send-btn">Send message</button>
+        </div>
+        <p id="modal-sent" class="modal-sent">✓ Message received — I'll be in touch soon.</p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function toggleHistory(el) { const older = document.getElementById('history-older'); const open = older.classList.toggle('visible'); el.textContent = open ? 'Hide earlier history' : 'Show earlier history (pre-2016)'; document.querySelector('.s-count').textContent = open ? '2000–Present' : '2016–Present'; }
+    function openContact() { document.getElementById('contact-modal').classList.add('open'); }
+    function closeContact() { document.getElementById('contact-modal').classList.remove('open'); document.getElementById('modal-sent').style.display = 'none'; document.getElementById('contact-form').reset(); }
+    function submitContact(event) {
+      event.preventDefault();
+      const name = document.getElementById('c-name').value.trim();
+      const email = document.getElementById('c-email').value.trim();
+      const topic = document.getElementById('c-topic').value;
+      const message = document.getElementById('c-message').value.trim();
+      if (!name || !email) {
+        alert('Please fill in your name and email.');
+        return;
+      }
+      const address = String.fromCharCode(101,114,105,99,46,108,97,99,107,111,114,101,64,103,109,97,105,108,46,99,111,109);
+      const subject = `${topic} inquiry`;
+      const body = `${message}
+
+Name: ${name}
+Email: ${email}`;
+      window.location.href = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      document.getElementById('modal-sent').style.display = 'block';
+      setTimeout(closeContact, 2200);
+    }
+    document.getElementById('contact-form').addEventListener('submit', submitContact);
+  </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>About · Eric Lackore Jr</title>
+  <meta name="version" content="1.1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,wght@0,300;0,700;1,200;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0a0a0a;
+      --ink2: #3a3a3a;
+      --ink3: #8a8a8a;
+      --paper: #f8f5ef;
+      --paper2: #f0ece3;
+      --paper3: #e8e3d8;
+      --accent: #c8502a;
+      --accent2: #1a3a5c;
+      --accent3: #2d6a4f;
+      --line: rgba(10, 10, 10, 0.12);
+      --mono: 'DM Mono', monospace;
+      --serif: 'Fraunces', Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: var(--mono); font-size: 13px; line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .page { width: min(100%, 920px); margin: 0 auto; padding: 0 1rem; }
+    nav { border-bottom: 0.5px solid var(--line); padding: 1rem 0 0.75rem; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .brand { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .nav-links a { color: var(--ink3); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s ease; }
+    .nav-links a:hover { color: var(--ink); }
+    .about-section { border-top: 0.5px solid var(--line); padding-top: 2rem; margin-top: 1.5rem; }
+    .about-header { display: grid; gap: 0.5rem; padding-bottom: 1.5rem; }
+    .about-headline { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; line-height: 1.05; color: var(--ink); }
+    .about-subhead { margin: 0; font-size: 12px; color: var(--ink2); line-height: 1.7; font-family: var(--mono); max-width: 62ch; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding-top: 1rem; }
+    .about-block { display: grid; gap: 0.75rem; }
+    .about-card { background: #ffffff; border: 1px solid rgba(10,10,10,0.08); border-radius: 18px; padding: 1.1rem 1.15rem; box-shadow: 0 14px 36px rgba(10,10,10,0.06); }
+    .block-title { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink3); font-family: var(--mono); margin: 0; }
+    .block-body { margin: 0; font-size: 12px; color: var(--ink2); line-height: 1.7; font-family: var(--mono); }
+    .about-links { display: grid; gap: 0.5rem; font-size: 12px; color: var(--ink2); line-height: 1.7; font-family: var(--mono); }
+    .about-links a { color: var(--accent); text-decoration: none; }
+    .about-links a:hover { text-decoration: underline; }
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 0.5px solid var(--line); padding: 1.5rem 0 2rem; flex-wrap: wrap; }
+    .footer-left { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .contact-btn { font-size: 11px; font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; padding: 7px 16px; border: 0.5px solid var(--ink2); border-radius: 2px; background: transparent; color: var(--ink2); cursor: pointer; transition: all 0.2s ease; }
+    .contact-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .footer-link { font-size: 11px; color: var(--ink3); font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+    .contact-meta { font-size: 10px; color: var(--ink3); font-family: var(--mono); }
+    #contact-modal { display: none; min-height: 320px; background: rgba(10,10,10,0.55); border-radius: 4px; align-items: center; justify-content: center; margin-bottom: 2rem; }
+    #contact-modal.open { display: flex; }
+    .modal-inner { width: min(100%, 420px); background: var(--paper); border: 0.5px solid var(--line); border-radius: 4px; padding: 1.5rem; }
+    .modal-title { margin: 0 0 1rem; font-family: var(--serif); font-size: 1.4rem; font-weight: 300; line-height: 1.2; }
+    .modal-field { display: grid; gap: 0.35rem; margin-bottom: 1rem; }
+    label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); font-family: var(--mono); }
+    input, select, textarea { width: 100%; border: 0.5px solid var(--line); border-radius: 3px; background: var(--paper2); color: var(--ink); padding: 0.75rem 0.85rem; font-family: var(--mono); font-size: 12px; resize: vertical; }
+    textarea { min-height: 70px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem; }
+    .modal-actions button, .modal-actions .send-btn { border: 0.5px solid var(--line); border-radius: 2px; padding: 8px 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; background: transparent; color: var(--ink); }
+    .send-btn { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .modal-sent { display: none; color: var(--accent3); font-size: 12px; margin-top: 0.75rem; font-family: var(--mono); }
+    @media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; } .footer-left { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav>
+      <div class="nav-inner">
+        <div class="brand">Eric Lackore Jr</div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="work.html">Work</a>
+          <a href="career.html">Career</a>
+          <a href="skills.html">Skills</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="about-section">
+      <div class="about-header">
+        <p class="block-title">About</p>
+        <h1 class="about-headline">Fractional CTO leadership that turns platform complexity into predictable growth.</h1>
+        <p class="about-subhead">Strategic architecture, product-led execution, and operational systems delivered with enterprise discipline and startup velocity.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-block about-card">
+          <p class="block-title">Background</p>
+          <p class="block-body">Fractional CTO and platform architect focused on SMB growth — building operationally excellent systems that are scalable, PE-ready, and built to last. Two decades across product architecture, data engineering, infrastructure, and international operations leadership.</p>
+        </div>
+        <div class="about-block">
+          <p class="block-title">Recognition</p>
+          <div class="about-links">
+            <a href="https://whova.com/embedded/speaker/B3T3DZ8Xj6h1oGlwBnn8PmwO7JUhljwlKCyIpK2AgJE=/52307709/" target="_blank" rel="noopener noreferrer">Featured speaker, practical AI implementation — Omaha AI Expo ↗</a>
+            <a href="https://www.ctopod.com/p/deconstructing-the-hiring-problem-cb0" target="_blank" rel="noopener noreferrer">Featured guest — The CTO Podcast: "Deconstructing The Hiring Problem" ↗</a>
+            <span>BASc Cybersecurity & Information Assurance — Western Governors University</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-left">
+        <button type="button" class="contact-btn" onclick="openContact()">Get in touch</button>
+        <a class="footer-link" href="https://www.linkedin.com/in/eric-lackore-jr/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+      <div class="contact-meta">Omaha, NE · 2026 · v1.1</div>
+    </footer>
+  </div>
+
+  <div id="contact-modal">
+    <div class="modal-inner">
+      <h2 class="modal-title">Contact</h2>
+      <form id="contact-form" action="#" method="post">
+        <div class="modal-field">
+          <label for="c-name">Name</label>
+          <input id="c-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="modal-field">
+          <label for="c-email">Email</label>
+          <input id="c-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="modal-field">
+          <label for="c-topic">What's this about?</label>
+          <select id="c-topic" name="topic">
+            <option>Fractional CTO engagement</option>
+            <option>Platform architecture consult</option>
+            <option>Speaking / podcast</option>
+            <option>General inquiry</option>
+          </select>
+        </div>
+        <div class="modal-field">
+          <label for="c-message">Message</label>
+          <textarea id="c-message" name="message"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" onclick="closeContact()">Cancel</button>
+          <button type="submit" class="send-btn">Send message</button>
+        </div>
+        <p id="modal-sent" class="modal-sent">✓ Message received — I'll be in touch soon.</p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openContact() { document.getElementById('contact-modal').classList.add('open'); }
+    function closeContact() { document.getElementById('contact-modal').classList.remove('open'); document.getElementById('modal-sent').style.display = 'none'; document.getElementById('contact-form').reset(); }
+    function submitContact(event) {
+      event.preventDefault();
+      const name = document.getElementById('c-name').value.trim();
+      const email = document.getElementById('c-email').value.trim();
+      const topic = document.getElementById('c-topic').value;
+      const message = document.getElementById('c-message').value.trim();
+      if (!name || !email) {
+        alert('Please fill in your name and email.');
+        return;
+      }
+      const address = String.fromCharCode(101,114,105,99,46,108,97,99,107,111,114,101,64,103,109,97,105,108,46,99,111,109);
+      const subject = `${topic} inquiry`;
+      const body = `${message}
+
+Name: ${name}
+Email: ${email}`;
+      window.location.href = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      document.getElementById('modal-sent').style.display = 'block';
+      setTimeout(closeContact, 2200);
+    }
+    document.getElementById('contact-form').addEventListener('submit', submitContact);
+  </script>
+</body>
+</html>
